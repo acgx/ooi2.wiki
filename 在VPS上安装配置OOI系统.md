@@ -240,7 +240,7 @@ OOI系统提供了有限的不修改源码而定制页面的功能，在customiz
 
 * title.html：该文件的内容将替代页面的标题；
 * info.html：该文件的内容将显示在登录页面右侧的提示内；
-* copyrigth.html：该文件的内容将替代页面最低端的版权信息；
+* copyright.html：该文件的内容将替代页面最低端的版权信息；
 * notice.html：该文件的内容将显示在浏览器模式下游戏Flash的下方，用于给用户提供某些信息、提示，如系统维护时间等；
 * maintain.html：该文件的内容将在网站维护的时候显示；
 * statistic.html：可将CNZZ、Google Analytics等统计访问量的JS代码放在这里。
