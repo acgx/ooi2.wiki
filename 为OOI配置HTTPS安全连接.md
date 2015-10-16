@@ -51,7 +51,7 @@ include /etc/nginx/kcs_upstream.conf;
       return 301 http://$host$request_uri;
     }
 
-这样在用KCV和POI模式访问时会自动跳转回明文https连接，安全性等同于在dmm.com上访问舰娘。注意此配置无法防止运营商劫持http会话导致缓存错乱的问题。
+这样在用KCV和POI模式访问时会自动跳转回明文http连接，安全性等同于在dmm.com上访问舰娘。注意此配置无法防止运营商劫持http会话导致缓存错乱的问题。
 
 ### 高级安全设置
 
