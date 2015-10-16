@@ -39,4 +39,4 @@ OOI2的master分支提供了最基本的功能，同时另一个redis分支提�
 
 这段内容中cdn_domains变量包含了所有CDN域名的相关信息，例如上面的文本中定义了两个CDN，它们的标记分别为“360”和“baidu”，域名分别为“cdn1.example.com”和“cdn2.example.com”，在登录页面对应的选项分别为“360CDN”和“百度云加速”，默认不使用CDN的域名为“www.example.com”。
 
-按照需要设置好CDN后重启OOI即可。
+按照需要设置好CDN后重启OOI即可，redis分支的代码不再需要OOI_KCS_DOMAIN和OOI_KCS_HTTPS_DOMAIN环境变量。
