@@ -26,3 +26,17 @@ OOI2的master分支提供了最基本的功能，同时另一个redis分支提�
 如果你的Redis是按照本文的提示安装的话，那么/etc/supervisor/conf.d/ooi2.conf文件不需要额外的配置。
 
 新建文件/srv/_kcs/api_start2.json，将 [这个页面](https://gist.githubusercontent.com/kitakamiooi/a566732b777ec50782b2/raw/f04b01f83fc65e70d24a53698d9d1c3f2ef9cef6/api_start2.json) 返回的所有内容输入进去，然后保存。这段内容即为舰娘API中api_start2请求返回的结果，2015年10月9日舰娘服务器更新后进入游戏10分钟后再重复请求该API后将导致token失效，所以我们这里将该请求返回的结果缓存起来不再联系服务器即可回避token失效的问题。
+
+如果不需要配置多CDN，那么此时就可以重启OOI系统正常使用了。如果需要配置多CDN，在customize目录下新建一个cdn.py文件，输入类似以下文本的内容：
+
+    from collections import OrderedDict
+    
+    cdn_domains = OrderedDict()
+    cdn_domains['360'] = {'domain': 'cdn1.example.com', 'name': '360CDN'}
+    cdn_domains['baidu'] = {'domain': 'cdn2.example.com', 'name': '百度云加速'}
+    
+    default_kcs_domain = 'www.example.com'
+
+这段内容中cdn_domains变量包含了所有CDN域名的相关信息，例如上面的文本中定义了两个CDN，它们的标记分别为“360”和“baidu”，域名分别为“cdn1.example.com”和“cdn2.example.com”，在登录页面对应的选项分别为“360CDN”和“百度云加速”，默认不使用CDN的域名为“www.example.com”。
+
+按照需要设置好CDN后重启OOI即可。
