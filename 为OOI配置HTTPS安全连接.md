@@ -6,7 +6,9 @@
 
 ### 如何申请网站安全证书
 
-收费的证书选择较多，请自行搜索。免费的证书提供商主要有国内的[沃通](https://www.wosign.com/products/free_ssl.htm)和国外的[StartCom](https://cert.startcom.org/)。注意的免费仅限于新签发的证书，重新签署和吊销都有额外费用。**请务必妥善保存私钥，防止被盗取**
+收费的证书选择较多，请自行搜索。免费的证书提供商主要有国内的[沃通](https://www.wosign.com/products/free_ssl.htm)和国外的[StartCom](https://cert.startcom.org/)。注意StartCom的免费服务仅限于新签发的证书，重新签署和吊销都有额外费用。
+
+**请务必妥善保存私钥，防止被盗取**
 
 证书提供商都有较为详细的证书签署教程，在此不多说明。
 
