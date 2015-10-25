@@ -106,7 +106,14 @@ VPS的操作系统请务必使用Linux或者FreeBSD而不是Windows，因为Wind
 * OOI_KCS_DOMAIN：如果你需要为舰娘游戏的静态文件使用不同的域名（通常是做CDN的需要），请设置该参数，该参数只对普通HTTP连接有效；
 * OOI_KCS_HTTPS_DOMAIN：同上，但只对安全连接有效，需要注意的是即使在普通和安全连接下要使用同一个域名，你也需要同时设置这两个参数；
 * OOI_PROXY_HOST：指定OOI系统的代理服务器主机名，通常在本地调试的时候使用，比如你在国内调试OOI系统但没法直接登录DMM网站，想用岛风go代理一下；
-* OOI_PROXY_PORT：指定代理服务器的端口号。
+* OOI_PROXY_PORT：指定代理服务器的端口号；
+* OOI_API_START2_PATH：指定一个缓存api_start2结果的路径，默认为/srv/_kcs/api_start2.json。2015年10月9日舰娘更新后增加了对api_start2请求的时间判断，超过一定时间后同一个token再请求api_start2就会猫。所以我们将api_start2的结果缓存起来就不会再向舰娘的服务器发送这个请求，避免了刷新就猫的问题。因为要向这个路径写入内容，所以这个文件所在的目录必须可写。如果使用默认路径的话，可以使用如下命令：
+
+    chown www-data:www-data /srv/_kcs
+
+或者
+
+    chmod 777 /srv/_kcs
 
 了解了上述内容之后我们来设置supervisor，先新建一个配置文件：
 
@@ -244,5 +251,11 @@ OOI系统提供了有限的不修改源码而定制页面的功能，在customiz
 * notice.html：该文件的内容将显示在浏览器模式下游戏Flash的下方，用于给用户提供某些信息、提示，如系统维护时间等；
 * maintain.html：该文件的内容将在网站维护的时候显示；
 * statistic.html：可将CNZZ、Google Analytics等统计访问量的JS代码放在这里。
+
+# 舰娘游戏维护后的处理
+
+舰娘游戏维护后一般mainD2.swf文件都会修改，所以请删掉原来的/srv/_kcs/mainD2.swf文件，重新手动下载一次。
+
+同时api_start2的结果也会改变，所以维护后也请删掉缓存的结果文件，让系统重新缓存。
 
 （完）
