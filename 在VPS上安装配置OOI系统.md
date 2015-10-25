@@ -109,6 +109,7 @@ VPS的操作系统请务必使用Linux或者FreeBSD而不是Windows，因为Wind
 * OOI_PROXY_PORT：指定代理服务器的端口号；
 * OOI_API_START2_PATH：指定一个缓存api_start2结果的路径，默认为/srv/_kcs/api_start2.json。2015年10月9日舰娘更新后增加了对api_start2请求的时间判断，超过一定时间后同一个token再请求api_start2就会猫。所以我们将api_start2的结果缓存起来就不会再向舰娘的服务器发送这个请求，避免了刷新就猫的问题。因为要向这个路径写入内容，所以这个文件所在的目录必须可写。如果使用默认路径的话，可以使用如下命令：
 
+
     chown www-data:www-data /srv/_kcs
 
 或者
