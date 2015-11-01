@@ -32,11 +32,10 @@ OOI2的master分支提供了最基本的功能，同时另一个redis分支提�
     from collections import OrderedDict
     
     cdn_domains = OrderedDict()
-    cdn_domains['360'] = {'domain': 'cdn1.example.com', 'name': '360CDN'}
-    cdn_domains['baidu'] = {'domain': 'cdn2.example.com', 'name': '百度云加速'}
-    
-    default_kcs_domain = 'www.example.com'
+    cdn_domains['360'] = {'domain': 'cdn1.example.com', 'name': '360CDN', 'http': True}
+    cdn_domains['baidu'] = {'domain': 'cdn2.example.com', 'name': '百度云加速', 'http': True}
+    cdn_domains['default'] = {'domain': 'www.example.com', 'name': '不使用CDN', 'http': False}
 
-这段内容中cdn_domains变量包含了所有CDN域名的相关信息，例如上面的文本中定义了两个CDN，它们的标记分别为“360”和“baidu”，域名分别为“cdn1.example.com”和“cdn2.example.com”，在登录页面对应的选项分别为“360CDN”和“百度云加速”，默认不使用CDN的域名为“www.example.com”。
+这段内容中cdn_domains变量包含了所有CDN域名的相关信息，例如上面的文本中定义了两个CDN，它们的标记分别为“360”和“baidu”，域名分别为“cdn1.example.com”和“cdn2.example.com”，在登录页面对应的选项分别为“360CDN”和“百度云加速”，默认不使用CDN的域名为“www.example.com”。很多CDN不支持安全连接，需要设置http参数为True。
 
 按照需要设置好CDN后重启OOI即可，redis分支的代码不再需要OOI_KCS_DOMAIN和OOI_KCS_HTTPS_DOMAIN环境变量。
